@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Enrollment Portal 2026</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --accent: #ff6d00;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --text: #202124;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            padding: 20px 15px;
+            color: var(--text);
+        }
+
+        .container { 
+            background: var(--card); 
+            padding: 35px 25px; 
+            border-radius: 24px; 
+            max-width: 480px; 
+            margin: auto; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h2 { 
+            color: var(--primary); 
+            margin: 0; 
+            font-size: 26px; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .header p { color: #5f6368; font-size: 14px; margin-top: 5px; font-weight: 600; }
+
+        .input-group { margin-bottom: 20px; }
+        label { 
+            font-weight: 600; 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 13px; 
+            color: #3c4043;
+            text-transform: uppercase;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 14px 18px; 
+            border: 2px solid #e8eaed; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.15);
+            outline: none;
+        }
+
+        .dob-row { display: flex; gap: 10px; }
+
+        .radio-card-group { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+            margin-top: 5px; 
+        }
+        .radio-card {
+            border: 2px solid #e8eaed;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        .radio-card input { display: none; }
+        .radio-card:has(input:checked) {
+            border-color: var(--primary);
+            background: rgba(26, 115, 232, 0.05);
+            color: var(--primary);
+        }
+
+        /* Terms Box - Left Aligned Layout */
+        .terms-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff9f0;
+            border-radius: 14px;
+            border-left: 5px solid var(--accent);
+            text-align: left; /* Left align content */
+        }
+        .terms-text { 
+            font-size: 13px; 
+            line-height: 1.6; 
+            color: #555; 
+            margin-bottom: 15px;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #202124;
+            justify-content: flex-start; /* Ensure checkbox is at the start */
+        }
+        .checkbox-container input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .submit-btn { 
+            width: 100%; 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; 
+            padding: 18px; 
+            border: none; 
+            border-radius: 14px; 
+            margin-top: 25px; 
+            font-size: 17px; 
+            font-weight: bold; 
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(26, 115, 232, 0.3);
+            transition: 0.3s;
+        }
+        .submit-btn:disabled { background: #dadce0; box-shadow: none; cursor: not-allowed; }
+
+        #success-page { display: none; text-align: center; }
+        .receipt-card { 
+            background: #fff; border: 1px solid #e8eaed; border-radius: 16px; 
+            padding: 20px; text-align: left; margin: 20px 0;
+        }
+        .reg-id { 
+            display: block; font-size: 24px; font-weight: 800; color: var(--accent);
+            text-align: center; margin: 10px 0; padding: 10px; border: 2px dashed var(--accent);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="form-box">
+        <div class="header">
+            <div style="font-size: 40px; margin-bottom: 10px;">🎓</div>
+            <h2>Free Admission Portal</h2>
+            <p>English Speaking Mastery 2026</p>
+        </div>
+        
+        <form id="mainForm">
+            <div class="input-group">
+                <label>Student Full Name</label>
+                <input type="text" id="s_name" placeholder="E.g. Bishnu Sharma" required>
+            </div>
+
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <div class="dob-row">
+                    <input type="number" id="dd" placeholder="DD" min="1" max="31" required>
+                    <input type="number" id="mm" placeholder="MM" min="1" max="12" required>
+                    <input type="number" id="yy" placeholder="YYYY" min="1950" max="2021" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>WhatsApp Contact</label>
+                <input type="number" id="s_phone" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="input-group">
+                <label>Current Occupation</label>
+                <div class="radio-card-group">
+                    <label class="radio-card"><input type="radio" name="occ" value="Student" required> 👨‍🎓 Student</label>
+                    <label class="radio-card"><input type="radio" name="occ" value="Job"> 💼 Professional</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Select Batch Timing</label>
+                <select id="s_batch" required>
+                    <option value="">-- Choose Time --</option>
+                    <option>Morning (08:00 AM - 10:00 AM)</option>
+                    <option>Afternoon (12:00 PM - 02:00 PM)</option>
+                    <option>Evening (04:00 PM - 06:00 PM)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Current College</label>
+                <select id="s_college" required>
+                    <option value="">-- Choose your institution --</option>
+                    <option>Madhab Choudhury College (M.C. College)</option>
+                    <option>B.H. College, Howly</option>
+                    <option>Barnagar College, Sorbhog</option>
+                    <option>Janapriya College, Baniarapara</option>
+                    <option>BBK College, Nagaon</option>
+                    <option>Barpeta Girls' College</option>
+                </select>
+            </div>
+
+            <div class="terms-box">
+                <div class="terms-text">
+                    • Institute reserves the right to reschedule classes.<br>
+                    • I agree to follow all rules and guidelines.
+                </div>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="agree_check" onchange="document.getElementById('submitBtn').disabled = !this.checked"> I ACCEPT & CONFIRM
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn" disabled>CONFIRM ENROLLMENT</button>
+        </form>
+    </div>
+
+    <div id="success-page">
+        <div style="font-size: 50px; color: #1e8e3e;">✓</div>
+        <h2 style="color: #1e8e3e;">Registration Success!</h2>
+        <p>Your data has been saved for 2026 Batch.</p>
+        
+        <div class="receipt-card">
+            <p style="margin: 0; font-size: 11px; color: #70757a; font-weight: bold;">STUDENT NAME</p>
+            <p style="font-size: 18px; font-weight: 700; margin: 5px 0 15px 0;" id="out_name"></p>
+            <span class="reg-id" id="out_id"></span>
+        </div>
+        
+        <button class="submit-btn" onclick="window.print()" style="background: #3c4043;">DOWNLOAD RECEIPT</button>
+        <p onclick="location.reload()" style="color: var(--primary); cursor: pointer; margin-top: 20px; font-weight: bold;">New Registration</p>
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxvmuIP7zYB6nKfr8PVZdn31X2Z6XQCSo6wU3AlZfUZrzJC3s8Bl83Zrbny0o7Jj-0ZBA/exec'; 
+
+    document.getElementById('mainForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = "Syncing Data...";
+        btn.disabled = true;
+
+        const appID = "ADM-2026-" + Math.floor(1000 + Math.random() * 9000);
+        
+        const formData = new FormData();
+        formData.append('fullName', document.getElementById('s_name').value);
+        formData.append('dob', document.getElementById('dd').value + "-" + document.getElementById('mm').value + "-" + document.getElementById('yy').value);
+        formData.append('phone', document.getElementById('s_phone').value);
+        formData.append('occupation', document.querySelector('input[name="occ"]:checked').value);
+        formData.append('batch', document.getElementById('s_batch').value);
+        formData.append('college', document.getElementById('s_college').value);
+        formData.append('appID', appID);
+
+        fetch(scriptURL, { method: 'POST', body: formData})
+            .then(response => {
+                document.getElementById('form-box').style.display = 'none';
+                document.getElementById('success-page').style.display = 'block';
+                document.getElementById('out_name').innerText = document.getElementById('s_name').value;
+                document.getElementById('out_id').innerText = appID;
+            })
+            .catch(error => alert('Error! Check Internet Connection.'));
+    });
+</script>
+
+</body>
+</html>
